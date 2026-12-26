@@ -10,15 +10,23 @@ import sys
 import tomllib
 
 import pytest
+from pydantic_core import to_jsonable_python
 from scripts import build_release as release
 
-from maibot_mcp.core.config import AppConfig, ConfigManager
+from maibot_mcp.core.config import AppConfig, ConfigManager, ModulesConfig
+from maibot_mcp.source_extensions import setting_hooks
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_public_defaults(tmp_path: Path) -> None:
     example = tomllib.loads((ROOT / "examples/config.example.toml").read_text("utf8"))
+    # Only host fields belong in the published example. A developer's checkout
+    # can also install extensions that declare their own defaults.
+    assert set(example["modules"]) == set(ModulesConfig.model_fields)
+    for key, hook in setting_hooks().items():
+        assert key not in example["modules"]
+        example["modules"][key] = to_jsonable_python(hook.validate(None), exclude_none=True)
     fresh = ConfigManager(tmp_path)
     assert (
         example

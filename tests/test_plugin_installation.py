@@ -16,13 +16,15 @@ def test_host_accepts_empty_directory_and_drop_in_without_source_changes(tmp_pat
     dest = sandbox / package.name
     shutil.copytree(package, dest, ignore=shutil.ignore_patterns("__pycache__", "plugins", "_release"))
     (tmp_path / "pyproject.toml").touch()
+    shutil.copyfile(package.parents[1] / "examples/config.example.toml", tmp_path / "example.toml")
     sample = dest / "plugins" / "sample.py"
     program = """
         from pathlib import Path
-        import sys, asyncio
+        import sys, asyncio, tomllib
         from unittest.mock import patch
         sys.path.insert(0, str(Path('src').resolve()))
         from maibot_mcp import main
+        from maibot_mcp.core.config import AppConfig
         import httpx
         async def run():
             stage = sys.argv[1]
@@ -30,6 +32,10 @@ def test_host_accepts_empty_directory_and_drop_in_without_source_changes(tmp_pat
             with patch.object(main, 'setup_logging'):
                 app = main.AppRuntime(Path.cwd())
             try:
+                if stage == 'empty':
+                    public = tomllib.loads(Path('example.toml').read_text('utf8'))
+                    actual = tomllib.loads(app.config_manager.config_path.read_text('utf8'))
+                    assert public == actual == AppConfig().model_dump(mode='json', exclude_none=True)
                 manager = app.plugin_runtime
                 await manager.start()
                 from sqlalchemy import inspect
