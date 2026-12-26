@@ -1,0 +1,17 @@
+name: 功能建议
+description: 说说在哪个使用场景中遇到了什么限制。
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 你想完成什么？
+      description: 简述当前操作和遇到的问题，请使用虚构数据。
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: 希望 Silica 怎么做？
+      description: 可以举个操作前后的例子，说明是否会影响现有用户。
+    validations:
+      required: true

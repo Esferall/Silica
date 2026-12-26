@@ -1,0 +1,29 @@
+name: 报告问题
+description: 说明从哪一步开始，Silica 的行为与你预期不同。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请用虚构消息复现，隐去账号、路径、令牌和聊天内容。
+        涉及越权或泄露风险，请按仓库根目录 SECURITY.md 私下反馈。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与运行环境
+      description: 在「关于 Silica」查看版本。请注明系统、源码或 wheel 安装，涉及 Agent 时附后端和 CLI 版本。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从一个空实例开始，需要改哪些设置、做哪些操作？
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望和实际结果
+      description: 如有错误，请只摘录已脱敏的相关几行。请勿上传完整日志、配置或实例目录。
+    validations:
+      required: true

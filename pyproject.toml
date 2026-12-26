@@ -1,0 +1,109 @@
+[build-system]
+requires = ["setuptools>=80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silica-mcp"
+version = "0.1.0"
+description = "Silica · an independent OneBot 11 and MCP chat service with scoped memory and a local console"
+readme = "README.md"
+license = "GPL-3.0-only AND AGPL-3.0-only AND MIT AND ISC AND Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*.txt", "THIRD_PARTY_NOTICES.md", "src/maibot_mcp/postprocess/typo_words.LICENSE", "src/maibot_mcp/postprocess/typo_words.NOTICE", "src/maibot_mcp/memory/a_memorix/LICENSE*", "src/maibot_mcp/webui/static/THIRD_PARTY_NOTICES.txt"]
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.11.0",
+    "anyio>=4.6.0",
+    "faiss-cpu>=1.11.0",
+    "fastapi>=0.116.0",
+    "httpx[socks]>=0.28.0",
+    "jieba>=0.42.1",
+    "json-repair>=0.64.9",
+    "mcp>=1.28.1,<2",
+    "numpy>=2.2.0",
+    "openai>=1.95.0",
+    "pillow>=11.0.0",
+    "psutil>=7.2.2",
+    "pydantic>=2.11.0",
+    "pypdfium2>=5.0,<6",
+    "pypinyin>=0.55.0",
+    "rapidfuzz>=3.10.0",
+    "scipy>=1.18.1",
+    "sqlalchemy>=2.0.40",
+    "sqlmodel>=0.0.24",
+    "tomlkit>=0.13.3",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+silica = "maibot_mcp.cli:cli_main"
+silica-bridge = "maibot_mcp.bridge.runner:cli_main"
+silica-import-maibot = "maibot_mcp.core.data_migrator:cli_migrate_main"
+maibot-mcp = "maibot_mcp.cli:cli_main"
+maibot-mcp-migrate = "maibot_mcp.core.data_migrator:cli_migrate_main"
+maibot-mcp-bridge = "maibot_mcp.bridge.runner:cli_main"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.0",
+    "maibot-plugin-sdk==2.24.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["maibot_mcp*"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+maibot_mcp = [
+    "memory/prompts/*.prompt",
+    "memory/a_memorix/LICENSE",
+    "memory/a_memorix/LICENSE-MAIBOT-GPL.md",
+    "postprocess/typo_words.tsv",
+    "postprocess/typo_words.LICENSE",
+    "postprocess/typo_words.NOTICE",
+    "webui/static/index.html",
+    "webui/static/THIRD_PARTY_NOTICES.txt",
+    "webui/static/assets/*.css",
+    "webui/static/assets/*.js",
+    "_release/silica-source.zip",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = ["src/maibot_mcp/memory/a_memorix"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501"]
+
+[tool.basedpyright]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+include = ["src/maibot_mcp", "tests"]
+exclude = ["src/maibot_mcp/memory/a_memorix", "**/__pycache__"]
+extraPaths = ["src"]
+baselineFile = ".basedpyright/baseline.json"
+reportAttributeAccessIssue = "error"
+reportCallIssue = "error"
+reportUndefinedVariable = "error"
+reportUnboundVariable = "error"
+reportMissingImports = "error"
+reportUnusedImport = "none"
+reportUnusedVariable = "none"
+reportUnusedCallResult = "none"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true

@@ -1,0 +1,486 @@
+# Silica 首次运行的完整默认配置，由空实例生成，供查阅。
+# 直接运行 silica 即可自动创建 config/config.toml，无需复制此文件。
+# 本地控制台默认开启。OneBot 和自动值守需要配置账号、会话范围并启用。
+# 请在本机控制台填写凭据，不要修改或提交含个人信息的示例。
+sharing_groups = []
+
+[server]
+host = "127.0.0.1"
+webui_port = 18780
+mcp_port = 18781
+mcp_enabled = true
+default_wait_timeout_seconds = 260.0
+max_wait_timeout_seconds = 300.0
+plan_ttl_seconds = 240.0
+batch_ttl_seconds = 420.0
+log_level = "INFO"
+log_file_max_bytes = 5242880
+max_log_files = 5
+log_cleanup_days = 14
+suppress_libraries = []
+event_loop_watchdog_enabled = true
+event_loop_watchdog_warn_seconds = 0.5
+save_reasoning_trace = true
+reasoning_trace_limit = 500
+webui_auth_enabled = true
+enforce_public_outbound_url = true
+
+[onebot]
+enabled = false
+http_url = "http://127.0.0.1:3000"
+ws_url = "ws://127.0.0.1:3001/"
+http_token = ""
+ws_token = ""
+bot_qq = ""
+allow_groups = []
+allow_users = []
+ban_user_ids = []
+allow_all_groups = false
+allow_all_users = false
+reconnect_initial_seconds = 1.0
+reconnect_max_seconds = 30.0
+http_timeout_seconds = 15.0
+enable_text_at_conversion = true
+
+[[focus_groups]]
+id = "default"
+name = "默认会话组"
+enabled = true
+
+[[focus_groups.targets]]
+platform = "qq"
+chat_type = "group"
+item_id = "*"
+
+[[focus_groups.targets]]
+platform = "qq"
+chat_type = "private"
+item_id = "*"
+
+[chat_overrides]
+
+[personality]
+nickname = "麦麦"
+alias_names = []
+personality = "你是群里的一个自然、随意的 AI 群友，说话口语简短，结合语境自然接话。"
+behavior_style = "先看清大家在聊什么，有话自然接，不强行插话；收到图片或转发时按需阅读。"
+reply_style = "口语自然、简短直接，少套固定话术。"
+multiple_reply_style = []
+multiple_probability = 0.0
+group_chat_prompt = "回复尽量简短，一次围绕一个话题或对象，不复读、不长篇大论。"
+private_chat_prompt = "结合对方发言节奏自然回复，保持简短真诚。"
+active_profile_id = ""
+profiles = []
+
+[personality.chat_prompts]
+
+[reply_timing]
+max_context_size = 50
+max_private_context_size = 75
+talk_value = 1.0
+mentioned_bot_reply = true
+inevitable_at_reply = true
+private_reply_paused = false
+group_continue_chat = false
+group_debounce_mode = "natural"
+private_debounce_mode = "natural"
+group_quote_frequency = "occasionally"
+private_quote_frequency = "occasionally"
+enable_reply_at = true
+creative_mode = false
+group_dynamic_gate_enabled = true
+no_action_backoff_enabled = false
+no_action_backoff_base_seconds = 10.0
+no_action_backoff_cap_seconds = 120.0
+no_action_backoff_start_count = 2
+no_action_backoff_bypass_pending_count = 4
+lightweight_private_chats = []
+
+[reply_timing.group_attention_drift]
+enabled = false
+drift_level = "scattered"
+anchor_policy = "balanced"
+reaction_style = "lively"
+
+[reply_timing.private_attention_drift]
+enabled = false
+drift_level = "scattered"
+anchor_policy = "balanced"
+reaction_style = "lively"
+
+[reply_timing.talk_rule_groups]
+active_group = "默认"
+
+[[reply_timing.talk_rule_groups.groups]]
+name = "默认"
+rules = []
+
+[message_filter]
+ban_words = []
+ban_msgs_regex = []
+
+[post_process]
+enable_post_process = true
+enable_draft_guard = true
+enable_gemini_guard = true
+remove_bracket_content = true
+typing_speed = 1.0
+async_bubble_pacer_enabled = true
+splitter_enable = true
+max_length = 512
+max_sentence_num = 8
+max_split_num = 4
+enable_kaomoji_protection = true
+enable_overflow_return_all = true
+
+[post_process.typo]
+enabled = false
+mode = "rule"
+dictionary_probability = 0.1
+enable_correction_quote = true
+correction_quote_probability = 1.0
+error_rate = 0.01
+min_freq = 9
+tone_error_rate = 0.1
+word_replace_rate = 0.006
+
+[post_process.keyword_reaction]
+enabled = true
+rules = []
+
+[post_process.anti_slop]
+enabled = true
+radar_enabled = true
+radar_inject_enabled = true
+window_turns = 20
+min_turns_before_inject = 8
+cooldown_turns = 6
+max_injections_per_window = 3
+opener_judge_threshold = 4
+intensifier_frame_threshold = 4
+tail_hook_threshold = 4
+casual_3plus_ratio_threshold = 0.38
+triad_threshold = 3
+posture_sampling_rate = 0.0
+expr_exposure_decay_enabled = true
+expr_min_similarity = 0.32
+expr_cliche_filter_enabled = true
+suppress_expr_on_posture = true
+
+[visual]
+pass_images_to_mcp = true
+visual_style = "enable"
+inline_known_emoji_description = true
+image_quality = "normal"
+max_image_num = 16
+wait_image_recognize_max_time = 0.0
+max_image_size_mb = 16.0
+handle_oversized_images = true
+oversized_image_handle_method = "compress"
+image_cache_cleanup_enabled = true
+image_cache_cleanup_interval_hours = 24.0
+image_cache_retention_days = 14
+no_file_result_retention_days = 30
+
+[voice]
+enable_asr = false
+max_audio_mb = 10.0
+
+[voice.tts]
+enabled = false
+base_url = "http://127.0.0.1:9880/v1"
+model = "gpt-sovits-local"
+voice = ""
+default_style = ""
+timeout_seconds = 60.0
+max_text_chars = 120
+chat_filter_mode = "all"
+allow_group = true
+allow_private = true
+allowed_chats = []
+blocked_chats = []
+cooldown_seconds = 60.0
+max_per_session_per_hour = 6
+max_per_day_global = 60
+allow_agent_voice_switch = false
+server_python_path = ""
+server_script_path = ""
+server_gsv_root = ""
+server_voices_config = ""
+server_idle_unload_seconds = 600
+auto_start_server = false
+
+[files]
+enabled = false
+allow_outbound_send = true
+max_file_mib = 50
+max_storage_gib = 10.0
+max_text_mib = 8
+cache_days = 30
+max_concurrent_transfers = 4
+transfer_timeout = 120.0
+trusted_download_origins = []
+
+[files.local_dirs]
+enabled = false
+allow_sessions = []
+directories = []
+max_list_entries = 100
+max_search_results = 50
+max_write_mib = 2.0
+
+[memory]
+enabled = true
+llm_executor = "agent"
+enable_memory_query_tool = true
+memory_query_default_limit = 5
+enable_person_profile_query_tool = true
+auto_pre_inject = true
+pre_inject_limit = 5
+topic_index_snapshot = false
+topic_graph_input = "window"
+topic_build_scratch_dir = ""
+heuristic_recall_window_size = 20
+heuristic_recall_max_chars = 900
+heuristic_recall_min_interval_seconds = 180.0
+heuristic_recall_min_new_messages = 60
+heuristic_recall_cache_ttl_seconds = 300.0
+cross_chat_recall_enabled = false
+group_to_private_recall_enabled = false
+private_to_group_recall_enabled = false
+image_memory_pre_inject_enabled = true
+person_profile_enabled = true
+person_profile_injection_enabled = true
+person_profile_injection_max_profiles = 3
+person_fact_writeback_enabled = true
+person_fact_retry_enabled = true
+background_ingest_enabled = true
+ingest_message_threshold = 18
+ingest_context_length = 36
+ingest_interval_seconds = 120.0
+embedding_dimension = 1024
+embedding_dimension_request_mode = "explicit"
+embedding_batch_size = 32
+embedding_max_concurrent = 5
+embedding_enable_cache = false
+embedding_runtime_train_threshold = 256
+paragraph_index_cache_mib = 0
+graph_index_cache_mib = 0
+sparse_only_when_no_embedding = true
+image_memory_enabled = true
+image_memory_similarity_threshold = 0.72
+image_memory_candidate_limit = 8
+image_memory_max_bytes = 10485760
+image_memory_max_pixels = 16000000
+retrieval_similarity_threshold = 0.29
+retrieval_max_threshold = 0.95
+retrieval_percentile = 75.0
+retrieval_min_results = 4
+passive_retrieval_min_results = 0
+passive_retrieval_min_score = 0.32
+retrieval_vector_weight = 0.7
+retrieval_bm25_weight = 0.3
+retrieval_rrf_k = 60
+retrieval_top_k_paragraphs = 20
+retrieval_top_k_relations = 10
+retrieval_top_k_final = 10
+retrieval_enable_ppr = false
+retrieval_ppr_alpha = 0.85
+retrieval_sparse_mode = "auto"
+retrieval_sparse_tokenizer_mode = "mixed"
+vector_pools_mode = "dual"
+relation_vectorization_enabled = false
+episode_enabled = true
+episode_generation_enabled = true
+episode_disabled_source_types = ["person_fact", "image_caption:group"]
+person_profile_refresh_interval_minutes = 30
+person_profile_active_window_hours = 72
+person_profile_top_k_evidence = 12
+person_profile_refresh_debounce_seconds = 60
+person_profile_max_refresh_per_cycle = 10
+evolution_enabled = true
+evolution_half_life_hours = 24.0
+evolution_prune_threshold = 0.1
+evolution_freeze_duration_hours = 24.0
+evolution_revive_threshold = 0.15
+evolution_access_reinforcement_alpha = 0.05
+evolution_access_reinforcement_cooldown_minutes = 60.0
+fuzzy_modify_enabled = false
+fuzzy_modify_auto_execute_enabled = false
+fuzzy_modify_confirm_threshold = 0.85
+fuzzy_modify_candidate_limit = 20
+fuzzy_modify_max_targets = 5
+fuzzy_modify_allow_global_scope = false
+feedback_correction_enabled = false
+feedback_correction_window_hours = 12.0
+feedback_correction_check_interval_minutes = 30
+feedback_correction_batch_size = 20
+feedback_correction_auto_apply_threshold = 0.85
+feedback_correction_max_feedback_messages = 30
+feedback_correction_prefilter_enabled = true
+feedback_correction_paragraph_mark_enabled = true
+feedback_correction_paragraph_hard_filter_enabled = true
+feedback_correction_profile_refresh_enabled = true
+feedback_correction_profile_force_refresh_on_read = false
+feedback_correction_episode_rebuild_enabled = false
+feedback_correction_episode_query_block_enabled = true
+feedback_correction_reconcile_interval_minutes = 30
+feedback_correction_reconcile_batch_size = 20
+
+[memory.chat_filter]
+enabled = false
+mode = "blacklist"
+chats = []
+
+[memory.chat_filter.retrieval.chat_stream]
+enabled = false
+mode = "blacklist"
+chats = []
+
+[memory.chat_filter.retrieval.chat_summary]
+enabled = false
+mode = "blacklist"
+chats = []
+
+[memory.chat_filter.retrieval.episode]
+enabled = false
+mode = "blacklist"
+chats = []
+
+[learning]
+enabled = true
+llm_executor = "agent"
+use_expression = true
+learn_expression = true
+expression_checked_only = false
+expression_self_reflect = false
+use_vector_expression = false
+expression_blacklist_users = []
+use_jargon = true
+learn_jargon = true
+jargon_blacklist_users = []
+jargon_min_count = 4
+chat_learn_message_threshold = 36
+chat_learn_interval_seconds = 120.0
+claim_lease_seconds = 300.0
+emoji_steal_enabled = true
+emoji_max_count = 500
+emoji_do_replace = true
+max_emoji_size_mb = 5.0
+emoji_content_filtration = false
+emoji_cache_cleanup_enabled = true
+emoji_cache_cleanup_interval_hours = 24.0
+emoji_retention_days = 30
+emoji_no_file_record_retention_days = 30
+emoji_semantic_top_k = 5
+jargon_pre_inject_limit = 6
+expression_plan_limit = 8
+api_quota_fallback_to_agy = false
+api_quota_fallback_model = "gemini-4-neon-high"
+api_quota_cooldown_minutes = 30
+
+[models]
+providers = []
+catalog = []
+
+[models.memory]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.embedding]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.image_embedding]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.vlm]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.emoji]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.learner]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.fast_model]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[models.voice]
+provider = ""
+model = ""
+temperature = 0.5
+max_tokens = 4096
+dimension = 0
+reasoning_effort = ""
+
+[modules]
+reactions_enabled = true
+poke_enabled = true
+poke_blacklist_groups = []
+schedule_enabled = true
+clear_context_enabled = true
+clear_context_admin_users = []
+command_require_self_mention = true
+silent_permission_denied = true
+disabled_commands = []
+recall_message_enabled = true
+recall_allowed_groups = []
+
+[modules.command_permissions]
+
+[modules.usage_permissions]
+
+[bridge]
+enabled = false
+backend = "agy"
+codex_model = ""
+codex_effort = ""
+model = "gemini-4-carbon-medium"
+effort = ""
+agy_executable = ""
+sessions = []
+auto_discover = true
+wait_timeout_seconds = 180.0
+turn_timeout_seconds = 150.0
+turn_idle_timeout_seconds = 0.0
+max_turns_per_session = 0
+soft_rotate_context_tokens = 220000
+soft_rotate_idle_seconds = 1200.0
+max_context_tokens = 350000
+max_idle_rotate_seconds = 21600.0
+dangerously_skip_permissions = false
+enable_hook_turn_termination = true

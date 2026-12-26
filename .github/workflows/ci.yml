@@ -1,0 +1,61 @@
+name: Silica CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silica-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: "11.21.0"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.1"
+          enable-cache: false
+      - run: uv sync --locked --python 3.13
+      - name: 检查公开清单和敏感内容
+        run: .\.venv\Scripts\python.exe scripts/git_guard.py pre-commit
+      - run: pnpm --dir webui-frontend install --frozen-lockfile
+      - name: 临时构建并对比内置界面
+        run: .\.venv\Scripts\python.exe scripts/check.py --webui
+      - name: 验证浏览器交互
+        run: npm --prefix webui-frontend run test:browser
+      - name: 检查 Python 并运行测试
+        run: .\.venv\Scripts\python.exe scripts/check.py --all --test
+      - name: 在隔离目录构建并校验源码包和 wheel
+        run: .\.venv\Scripts\python.exe scripts/build_release.py
+      - run: git diff --exit-code
+      - name: 保存候选产物
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: silica-candidate
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/silica-source.zip
+            dist/silica_mcp-*.whl
+            dist/release-manifest.json
